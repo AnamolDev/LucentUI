@@ -1,5 +1,5 @@
 --[[
-	UILibrary.lua  ·  Anther UI  ·  v1.0.0
+	AntherUI.lua  ·  Anther UI  ·  v1.0.0
 	================================================================================
 	A self-contained, reusable brushed-steel interface library for Roblox.
 
@@ -7,8 +7,8 @@
 		• One file, no dependencies. Drop it into ReplicatedStorage or loadstring it.
 		• Clear API: Window → Tab → Section → Element.
 		• Fully themeable: colours, transparency, corner radius, animation speed.
-		• Polished glass look: transanther charcoal, soft rim light, gradients,
-		  restrained accent glow, smooth 200–300ms easing.
+		• Machined look: brushed steel plates, hard rim light, gradients,
+		  restrained amber accent, crisp 160ms easing.
 		• Works on desktop and touch. No external images required (icons optional).
 
 	API at a glance
@@ -632,7 +632,7 @@ function Lib:CreateWindow(options)
 	local windowCorner = corner(window, Theme.Radius + 2)
 	local windowStroke = stroke(window, Theme.StrokeTransparency, 1)
 
-	-- Soft inner sheen: light falls from the top-left like real glass.
+	-- Soft inner sheen: light falls from the top-left like machined steel.
 	local gloss = new("Frame", {
 		Name = "Gloss",
 		Size = UDim2.fromScale(1, 1),
@@ -5695,7 +5695,7 @@ function Lib:BuildSettingsTab()
 	local tab = win:AddTab("Settings", "settings-2")
 	self._SettingsTab = tab
 
-	local appearance = tab:AddLeftSection("Appearance", { Icon = "palette", Description = "Tune the glass until it feels right." })
+	local appearance = tab:AddLeftSection("Appearance", { Icon = "palette", Description = "Tune the theme until it feels right." })
 	local presetNames = {}
 	for name in pairs(self.Presets) do
 		table.insert(presetNames, name)
@@ -5789,15 +5789,15 @@ function Lib:BuildSettingsTab()
 		{
 			Text = "Test toast",
 			Func = function()
-				self:Notify({ Title = "Test", Text = "Liquid glass, served cold.", Type = "info" })
+				self:Notify({ Title = "Test", Text = "Steel and amber, ready.", Type = "info" })
 			end,
 		},
 		{
 			Text = "Dialog",
 			Func = function()
 				self:Dialog({
-					Title = "Liquid glass",
-					Text = "Dialogs share the same glass surface, easing, and spacing as the rest of the library.",
+					Title = "Anther dialog",
+					Text = "Dialogs share the same steel surface, easing, and spacing as the rest of the library.",
 					OnConfirm = function()
 						self:Notify({ Text = "Confirmed.", Type = "success" })
 					end,
@@ -5878,7 +5878,7 @@ function Lib:BuildSettingsTab()
 	local about = tab:AddLeftSection("About", { Icon = "info" })
 	about:AddParagraph(
 		self.Name .. " UI",
-		string.format("Version %s · liquid glass interface kit.\nWindows, tabs, sections, toggles, sliders, dropdowns, inputs, colour pickers, keybinds, notifications, dialogs and configs — all in one file.", self.Version)
+		string.format("Version %s · brushed steel interface kit.\nWindows, tabs, sections, toggles, sliders, dropdowns, inputs, colour pickers, keybinds, notifications, dialogs and configs — all in one file.", self.Version)
 	)
 	about:AddLabel("RightShift toggles the interface. Drag the header to move, drag the corner to resize.")
 
